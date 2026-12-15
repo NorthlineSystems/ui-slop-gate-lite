@@ -80,12 +80,22 @@ Annotated mobile screenshot of the broken page (red outline = FAIL, the page rea
 | UG03 text contrast (WCAG) | ✅ | ✅ |
 | HTML + Markdown report with annotated screenshots | ✅ | ✅ |
 | Agent skill and AGENTS.md snippet | ✅ | ✅ |
-| AI-pattern detectors (default gradients, centred hero + three cards, stock icon rows) | | coming soon |
-| Type-scale, font-family and spacing consistency checks | | coming soon |
-| Before/after screenshot diff and score history | | coming soon |
-| Stop hook for Claude Code, GitHub Action, custom viewports and config file | | coming soon |
+| 12 AI-look detectors | | ✅ |
+| Design-token checks | | ✅ |
+| 0–100 score with history | | ✅ |
+| Before/after diff | | ✅ |
+| Stop hook for Claude Code, GitHub Action, custom viewports and config file | | ✅ |
 
-Pro is **coming soon** and not on sale yet. Interested? Star this repo and watch it, or write to northlinesystems@proton.me. What you tell us helps us decide what Pro should include.
+## Pro version
+
+**[UI Slop Gate Pro](https://payhip.com/b/OviDL)** is out. On top of the Lite checks it adds:
+
+- **12 AI-look detectors** (purple/indigo gradients, emoji icon grids, repeated identical cards, template hero and more), each with a fix hint
+- **design-token checks** against your own `tokens.json`, CSS variables or Tailwind config, with the nearest token for every off-system value
+- a **0–100 score with history** and a **before/after diff** with screenshot pairs
+- a **Stop hook** for Claude Code and a **GitHub Action**, plus a Cursor rule and an AGENTS.md snippet
+
+Get Pro: **https://payhip.com/b/OviDL**
 
 ## How it works
 
