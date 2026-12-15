@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample page: clean (UI Slop Gate Lite demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b2433; background: #fff; }
+  nav { display: flex; gap: 8px; align-items: center; padding: 8px 24px; border-bottom: 1px solid #e5e9f0; }
+  nav .logo { font-weight: 800; font-size: 20px; margin-right: auto; }
+  nav a, .icon-btn { display: inline-flex; align-items: center; justify-content: center; min-width: 44px; min-height: 44px; padding: 0 10px; color: #1F5FD6; text-decoration: none; font-size: 15px; }
+  .icon-btn { border: 1px solid #5b6b85; border-radius: 8px; background: #fff; }
+  .hero { padding: 64px 24px; text-align: center; color: #fff; background: #0B2545; }
+  .hero h1 { font-size: 40px; margin: 0 0 12px; }
+  .hero p { margin: 0 auto 24px; max-width: 560px; font-size: 18px; }
+  .cta { min-height: 48px; padding: 0 28px; border-radius: 10px; background: #1F5FD6; color: #fff; font-weight: 700; border: 0; font-size: 16px; }
+  .cards { display: flex; gap: 20px; padding: 32px 24px; flex-wrap: wrap; }
+  .card { flex: 1 1 240px; border: 1px solid #d9e3f3; border-radius: 14px; padding: 20px; }
+  .card p { margin: 0; color: #46546b; }
+  .table-wrap { margin: 0 24px 24px; overflow-x: auto; }
+  .table-wrap table { min-width: 560px; width: 100%; border-collapse: collapse; }
+  td, th { padding: 10px; border-bottom: 1px solid #e5e9f0; text-align: left; }
+  footer { padding: 18px 24px; background: #0f172a; color: #cbd5e1; font-size: 14px; }
+  footer a { color: #fff; display: inline-block; padding: 14px 8px; }
+</style>
+</head>
+<body>
+<nav><span class="logo">Acme AI</span><a href="#features">Features</a><a href="#pricing">Pricing</a><button class="icon-btn" aria-label="Menu">&#9776;</button></nav>
+<section class="hero"><h1>Plain, readable and measurable</h1><p>A clean sample page: the same layout as the broken one, built so that the Lite checks pass.</p><button class="cta">Get started</button></section>
+<section class="cards" id="features">
+  <div class="card"><h3>Readable</h3><p>Dark grey text on white, well above the 4.5:1 minimum.</p></div>
+  <div class="card"><h3>Touch friendly</h3><p>Every button and link is at least 44 pixels high.</p></div>
+  <div class="card"><h3>No sideways scroll</h3><p>Wide tables scroll inside their own box, not the page.</p></div>
+</section>
+<div class="table-wrap" id="pricing"><table><tr><th>Plan</th><th>Price</th><th>Seats</th></tr><tr><td>Starter</td><td>0 EUR</td><td>1</td></tr><tr><td>Team</td><td>19 EUR</td><td>10</td></tr></table></div>
+<footer>&copy; Acme AI (fictional) <a href="#privacy">Privacy</a> <a href="#terms">Terms</a></footer>
+</body>
+</html>

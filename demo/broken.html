@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sample page: deliberately broken (UI Slop Gate Lite demo)</title>
+<style>
+  * { box-sizing: border-box; }
+  body { margin: 0; font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; color: #1b2433; background: #fff; }
+  nav { display: flex; gap: 14px; align-items: center; padding: 14px 24px; border-bottom: 1px solid #e5e9f0; }
+  nav .logo { font-weight: 800; font-size: 20px; margin-right: auto; }
+  /* BUG: tiny nav links (tap targets ~18px high) */
+  nav a { display: inline-block; font-size: 12px; line-height: 18px; color: #4a5568; text-decoration: none; padding: 0; }
+  /* BUG: 14px icon button */
+  .icon-btn { width: 14px; height: 14px; border: 1px solid #999; border-radius: 3px; background: #fff; padding: 0; }
+  .hero { padding: 72px 24px; text-align: center; color: #fff; background: linear-gradient(135deg, #7c3aed, #ec4899); }
+  .hero h1 { font-size: 44px; margin: 0 0 12px; }
+  .hero p { font-size: 18px; margin: 0 auto 24px; max-width: 560px; }
+  /* BUG: white text on pale yellow button */
+  .cta { display: inline-block; padding: 14px 28px; border-radius: 10px; background: #fde68a; color: #ffffff; font-weight: 700; border: 0; font-size: 16px; }
+  .cards { display: flex; gap: 20px; padding: 40px 24px; }
+  .card { flex: 1; border: 1px solid #e5e9f0; border-radius: 14px; padding: 20px; }
+  .card h3 { margin: 0 0 8px; }
+  /* BUG: light grey body text on white (about 2.6:1) */
+  .card p { margin: 0; color: #a0aec0; }
+  /* BUG: fixed 900px wide block: horizontal scrollbar on phones and tablets */
+  .pricing { width: 900px; margin: 0 24px 24px; padding: 16px; border: 1px solid #e5e9f0; border-radius: 12px; display: flex; justify-content: space-between; }
+  .pricing span { font-size: 14px; }
+  .fine { padding: 0 24px 32px; font-size: 13px; color: #8a94a6; } /* BUG: 3.0:1 on white */
+  footer { padding: 18px 24px; background: #0f172a; color: #94a3b8; font-size: 12px; } /* ok contrast */
+  footer a { color: #cbd5e1; }
+  .close { float: right; font-size: 12px; color: #444; }
+  @media (max-width: 700px) { .cards { flex-direction: column; } .hero h1 { font-size: 32px; } nav a.hide-m { display: none; } }
+</style>
+</head>
+<body>
+<nav>
+  <span class="logo">Acme AI</span>
+  <a href="#features" class="hide-m">Features</a>
+  <a href="#pricing">Pricing</a>
+  <a href="#docs" class="hide-m">Docs</a>
+  <button class="icon-btn" aria-label="Menu"></button>
+</nav>
+<section class="hero">
+  <h1>Ship faster with AI</h1>
+  <p>The all-in-one platform that transforms your workflow and unlocks your team's potential.</p>
+  <button class="cta">Get started</button>
+</section>
+<section class="cards" id="features">
+  <div class="card"><h3>Lightning fast</h3><p>Built for speed so your team never waits on a slow page again.</p></div>
+  <div class="card"><h3>Secure by default</h3><p>Enterprise-grade protection comes standard with every plan.</p></div>
+  <div class="card"><h3>Loved by teams</h3><p>Thousands of teams rely on us to get their work done each day.</p></div>
+</section>
+<div class="pricing" id="pricing"><span>Starter: 0 EUR</span><span>Team: 19 EUR</span><span>Business: 49 EUR</span><span>Enterprise: ask us</span></div>
+<p class="fine">Prices exclude VAT. Cancel any time. This is a made-up sample page for the UI Slop Gate Lite demo.</p>
+<footer>&copy; Acme AI (fictional) &middot; <a href="#privacy">Privacy</a> &middot; <a href="#terms">Terms</a></footer>
+</body>
+</html>
