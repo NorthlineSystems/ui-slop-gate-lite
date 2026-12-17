@@ -18,6 +18,17 @@ Prompt rules ask the agent to "make it accessible". This tool **checks the resul
 
 Each check runs at **375x812 (mobile), 768x1024 (tablet) and 1280x800 (desktop)**. Findings are outlined on a full-page screenshot, so you and your agent see exactly where the problem is. Exit code 1 on FAIL, so it works as a CI step or an agent gate.
 
+## Short example
+
+```text
+$ python3 scripts/uislopgate_lite.py demo/broken.html --out ui-slop-report
+Verdict: FAIL  (gate: BLOCK)   FAIL 29 · WARN 0
+
+== mobile 375x812  FAIL 9 · WARN 0
+[FAIL] UG01 Horizontal overflow - 2 finding(s)
+    FAIL UG01.1  document  Page is 549px wider than the 375px viewport (horizontal scrollbar)
+```
+
 ## Quick start (2 minutes)
 
 ```bash
@@ -88,20 +99,26 @@ Annotated mobile screenshot of the broken page (red outline = FAIL, the page rea
 
 ## Pro version
 
-**[UI Slop Gate Pro](https://payhip.com/b/OviDL)** is out. On top of the Lite checks it adds:
+**UI Slop Gate Pro** adds the following on top of the Lite checks:
 
 - **12 AI-look detectors** (purple/indigo gradients, emoji icon grids, repeated identical cards, template hero and more), each with a fix hint
 - **design-token checks** against your own `tokens.json`, CSS variables or Tailwind config, with the nearest token for every off-system value
 - a **0–100 score with history** and a **before/after diff** with screenshot pairs
 - a **Stop hook** for Claude Code and a **GitHub Action**, plus a Cursor rule and an AGENTS.md snippet
 
-Get Pro: **https://payhip.com/b/OviDL**
+UI Slop Gate Pro details and purchase: see the primary link at the end of this README.
 
 ## How it works
 
 The script loads the page in headless Chromium, waits for it to settle, and reads real layout boxes and computed styles for every element. For contrast it composites the text colour over the stacked background colours (including opacity) and applies the WCAG formula. Text on a background image or gradient cannot be measured this way, so it is skipped and counted in the report (never reported as a pass or fail). Inline links inside sentences are exempt from the tap-target check, as in WCAG 2.2.
 
 **Automated UI heuristics, not a substitute for manual accessibility/design review.** It can miss problems (for example text over photos, focus order, screen-reader labels) and it can flag things that are fine. Read the findings before you act on them.
+
+## Support
+
+Questions, bug reports or a false positive? Open an issue in this repository, or email northlinesystems@proton.me with the command you ran, the output and your Python and Playwright versions. Please do not paste private code or credentials into a public issue.
+
+**Primary link: [UI Slop Gate Pro on Payhip](https://payhip.com/b/OviDL)**
 
 ## Tests
 
@@ -118,4 +135,3 @@ Free to use, modify and share (Northline Systems Free Sampler License v1.0, see 
 
 Automated UI heuristics — not a substitute for manual accessibility/design review.
 
-More tools by Northline Systems: **https://northlinesystems.pages.dev/**
